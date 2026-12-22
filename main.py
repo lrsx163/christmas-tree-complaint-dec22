@@ -6,6 +6,8 @@ Writes the Christmas tree's one-line Christmas-morning complaint to
 
 import os
 
+# Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters.
+# This entry is 161 characters, one line, no trailing newline.
 ENTRY = (
     "Since December 1st I've held the same glass reindeer, slept in "
     "blinking lights, and balanced your crooked star \u2014 but sure, "
