@@ -7,12 +7,15 @@ Writes the Christmas tree's one-line Christmas-morning complaint to
 import os
 
 # Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters.
-# This entry is 161 characters, one line, no trailing newline.
+# Verified 2026-12-22: this entry is 161 characters (163 UTF-8 bytes),
+# one line, no trailing newline. The assert below re-checks the gate
+# at runtime so a future wording tweak cannot silently break it.
 ENTRY = (
     "Since December 1st I've held the same glass reindeer, slept in "
     "blinking lights, and balanced your crooked star \u2014 but sure, "
     "thank Santa; he was here four minutes."
 )
+assert 1 <= len(ENTRY) <= 200 and "\n" not in ENTRY
 
 
 def main() -> None:
